@@ -22,13 +22,10 @@ Persistence:
 import json
 import os
 
-# This file lives inside bot_src/. Go one level up so the access list
-# sits outside the folder that gets wiped/recreated on every update.
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 _PERSISTENT_DIR = os.path.dirname(_THIS_DIR)
 ACCESS_FILE = os.path.join(_PERSISTENT_DIR, "access_list.json")
 
-# Creator Telegram user IDs, read from the CREATOR_IDS environment variable
 # (set in secrets.env) as a comma-separated list, e.g. "111111111,222222222".
 # Get your own ID by messaging the bot /whoami once it's running.
 def _parse_creator_ids() -> set[int]:
@@ -69,10 +66,7 @@ def is_creator(user_id: int) -> bool:
     return user_id in CREATOR_IDS
 
 
-# ---------------------------------------------------------------------------
 # Personal/DM access (poems, stories, chat)
-# ---------------------------------------------------------------------------
-
 def has_access(user_id: int) -> bool:
     if is_creator(user_id):
         return True
@@ -102,10 +96,7 @@ def revoke_access(user_id: int) -> bool:
     return False
 
 
-# ---------------------------------------------------------------------------
 # Group admin access (tag-all, spam controls, moderation)
-# ---------------------------------------------------------------------------
-
 def is_group_admin(user_id: int) -> bool:
     if is_creator(user_id):
         return True
